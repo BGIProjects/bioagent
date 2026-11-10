@@ -73,7 +73,7 @@ def install():
         "SCARF_NO_ANALYTICS": "true",
         "DO_NOT_TRACK": "true",
         "ANONYMIZED_TELEMETRY": "false",
-        "CORS_ALLOW_ORIGIN": "http://172.24.195.66:8083;http://127.0.0.1:8083;http://localhost:8083",
+        "CORS_ALLOW_ORIGIN": "http://172.24.195.66:8083;http://127.0.0.1:8083;http://localhost:8083;http://127.0.0.1:18083;http://localhost:18083",
     })
     unit_directory = Path.home() / ".config/systemd/user"
     unit_directory.mkdir(parents=True, exist_ok=True)
