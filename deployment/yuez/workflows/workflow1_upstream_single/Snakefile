@@ -1,0 +1,25 @@
+# Workflow 1: 上游预处理流程 Snakemake 主入口
+# 流程: fastp -> bowtie2(rRNA去除) -> merge -> megahit -> rename_filter
+
+configfile: "config/config.yaml"
+
+import os
+from pathlib import Path
+
+Path('logs').mkdir(parents=True, exist_ok=True)
+Path('results').mkdir(parents=True, exist_ok=True)
+
+with Path(config['sample_list']).open() as fd:
+    fcontent = fd.read()
+
+RUN_INDEX = { x[0]:x[2:] for x in list(map(lambda x: x.split(), fcontent.splitlines()))}
+SAMPLE_TO_RUNS = { x[1]:[] for x in list(map(lambda x: x.split(), fcontent.splitlines()))}
+for line in fcontent.splitlines():
+    run, sample, *_ = line.split()
+    SAMPLE_TO_RUNS[sample].append(run)
+
+rule all:
+    input:
+        expand(os.path.join(config['output_dir'], 'assembly', '{sample}', '{sample}.contigs.1kb.renamed.fa'), sample=SAMPLE_TO_RUNS.keys())
+
+include: "rules/upstream.smk"

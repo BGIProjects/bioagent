@@ -1,0 +1,29 @@
+# Workflow 1 (长读): 上游预处理流程
+# 流程: long_qc(seqkit) -> minimap2_rrna(去rRNA) -> merge -> flye(长读组装) -> rename_filter
+
+sample_list: "data/samples.txt"
+output_dir: "example"
+
+software:
+  python: "/data/user/guojindan/softwares/xvirmin/bin/python"
+  seqkit: "/data/user/guojindan/softwares/xvirmin/bin/seqkit"
+  minimap2: "/data/user/guojindan/softwares/xvirmin/bin/minimap2"
+  samtools: "/data/user/guojindan/softwares/xvirmin/bin/samtools"
+  flye: "/data/user/guojindan/softwares/micromamba_root/envs/metagenome/bin/flye"
+  flye_bindir: "/data/user/guojindan/softwares/micromamba_root/envs/metagenome/bin"
+
+database:
+  rrna_mmi: "/data/user/zhangyue/cache/zhongda_rRNAdb.mmi"
+
+resource:
+  long_qc:
+    cpu: 4
+  minimap2_rrna:
+    cpu: 8
+  flye:
+    cpu: 8
+
+params:
+  long_qc: "-m 200 -Q 7"
+  minimap2_rrna: "-x map-ont"
+  flye: "--nano-hq --iterations 1 --meta"

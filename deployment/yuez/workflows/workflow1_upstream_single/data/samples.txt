@@ -1,0 +1,1 @@
+test_sample test_sample /data/user/guojindan/Projects/flu_tgs_ngs/rawdata/NGS/BJ-2024-615_1.fastq.gz /data/user/guojindan/Projects/flu_tgs_ngs/rawdata/NGS/BJ-2024-615_2.fastq.gz

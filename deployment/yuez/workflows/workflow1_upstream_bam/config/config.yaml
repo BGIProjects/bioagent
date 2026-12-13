@@ -1,0 +1,47 @@
+# Workflow 1: 上游预处理流程 (Upstream Preprocessing)
+# 参考: /data/user/guojindan/Databases/upstream.smk
+# 软件和数据来自: /data/user/guojindan/Projects/XvirMind 和 /data/user/guojindan/Databases
+
+# ============================================================
+# 样本和输入配置
+# ============================================================
+sample_list: "data/samples.txt"
+output_dir: "example"
+
+# ============================================================
+# 软件路径配置
+# 统一安装目录: /data/user/guojindan/softwares/xvirmin
+# ============================================================
+software:
+  python: "/data/user/guojindan/softwares/xvirmin/bin/python"
+  seqkit: "/data/user/guojindan/softwares/xvirmin/bin/seqkit"
+  fastp: "/data/user/guojindan/softwares/xvirmin/bin/fastp"
+  bowtie2: "/data/user/guojindan/softwares/xvirmin/bin/bowtie2"
+  samtools: "/data/user/guojindan/softwares/xvirmin/bin/samtools"
+  megahit: "/data/user/guojindan/softwares/xvirmin/bin/megahit"
+
+# ============================================================
+# 数据库路径配置
+# ============================================================
+database:
+  #rrna_bowtie2: "/data/user/guojindan/Databases/bowtie2_index/euka_marker"
+  rrna_bowtie2: "/data/user/guojindan/Databases/zhongda_rRNAdb/zhongda_rRNAdb"
+
+# ============================================================
+# 资源参数
+# ============================================================
+resource:
+  fastp:
+    cpu: 8
+  bowtie2:
+    cpu: 8
+  megahit:
+    cpu: 12
+
+# ============================================================
+# 流程参数
+# ============================================================
+params:
+  fastp: "--detect_adapter_for_pe --dedup --dup_calc_accuracy 3 --dont_eval_duplication --qualified_quality_phred 20 --n_base_limit 5 --average_qual 20 --length_required 50 --low_complexity_filter --correction"
+  bowtie2: "--local"
+  megahit: "--memory 20000000000 --min-contig-len 300"
